@@ -1,5 +1,5 @@
 from dotenv import load_dotenv
-load_dotenv()
+load_dotenv(override=True)
 import logging
 import os
 import re
@@ -218,7 +218,7 @@ def gerar_resumo_ia(rotina_idoso: Dict[str, Any]) -> Dict[str, Any]:
             contents=prompt,
             config=types.GenerateContentConfig(
                 temperature=0.3,
-                max_output_tokens=600,
+                max_output_tokens=2048,
             ),
         )
         texto = (getattr(response, "text", None) or "").strip()
@@ -256,4 +256,8 @@ if __name__ == "__main__":
     print("Consulta:", consulta)
     print("Documentos recuperados:", [d["id"] for d in docs])
     print("\n--- PROMPT ---\n", montar_prompt(rotina_exemplo, docs))
-    print("\n--- RESULTADO ---\n", gerar_resumo_ia(rotina_exemplo))
+    resultado = gerar_resumo_ia(rotina_exemplo)
+    print("\n--- RESULTADO ---")
+    print("Status:", resultado["status"])
+    print("Fontes:", resultado["fontes_rag"])
+    print("\n" + resultado["resumo"])
